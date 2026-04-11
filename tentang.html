@@ -1,0 +1,119 @@
+<!-- tentang.html -->
+<style>
+  /* CSS khusus untuk bagian Tentang Kami */
+  #tentangkami {
+    padding: 100px 20px 60px; /* Top padding for fixed header */
+    text-align: center;
+    background-color: var(
+      --light-green-bg
+    ); /* Warna latar belakang untuk section ini */
+  }
+
+  #tentangkami h2 {
+    font-size: 3em;
+    color: var(--dark-green);
+    margin-bottom: 50px;
+    position: relative;
+    padding-bottom: 15px;
+  }
+
+  #tentangkami h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 5px;
+    background-color: var(--accent-gold);
+    border-radius: 2px;
+  }
+
+  .about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-white);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px var(--shadow-medium);
+    padding: 40px;
+    text-align: left;
+  }
+
+  .about-content p {
+    font-size: 1.1em;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+  }
+
+  .about-content ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+  }
+
+  .about-content ul li {
+    background-color: var(--light-green-bg);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 1em;
+    color: var(--dark-green);
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  @media (max-width: 768px) {
+    #tentangkami {
+      padding: 140px 15px 40px;
+    }
+    #tentangkami h2 {
+      font-size: 2.5em;
+      margin-bottom: 40px;
+    }
+    .about-content {
+      padding: 30px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #tentangkami h2 {
+      font-size: 2em;
+      margin-bottom: 30px;
+    }
+    #tentangkami h2::after {
+      width: 80px;
+    }
+    .about-content {
+      padding: 20px;
+    }
+    .about-content p {
+      font-size: 1em;
+    }
+    .about-content ul li {
+      font-size: 0.9em;
+      padding: 12px;
+    }
+  }
+</style>
+
+<section id="tentangkami">
+  <h2>Tentang EduReligi</h2>
+  <div class="about-content">
+    <p>
+      EduReligi adalah platform pembelajaran agama Islam berbasis digital yang
+      didedikasikan untuk menyediakan akses mudah dan modern ke ilmu-ilmu
+      keagamaan. Kami percaya bahwa pendidikan agama harus relevan, interaktif,
+      dan dapat diakses oleh siapa saja, kapan saja.
+    </p>
+    <p>
+      Dengan desain yang bersih, nuansa islami modern, dan antarmuka yang ramah
+      pengguna, kami berharap dapat membantu Anda dalam perjalanan spiritual dan
+      peningkatan pemahaman agama.
+    </p>
+    <ul>
+      <li>Materi interaktif dan mudah dipahami</li>
+      <li>Desain modern dan user-friendly</li>
+      <li>Akses kapan saja, di mana saja</li>
+    </ul>
+  </div>
+</section>

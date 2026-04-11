@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pertemuan 1 - EduReligi</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Global box-sizing for consistent layout */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      /* Global Variables for consistency */
+      :root {
+        --primary-green: #4caf50; /* Medium Green */
+        --dark-green: #2e7d32; /* Deeper Green */
+        --light-green-bg: #e8f5e9; /* Very light green for general backgrounds */
+        --accent-gold: #ffd700; /* Gold for luxury accents */
+        --text-dark: #333333;
+        --text-light: #ffffff;
+        --bg-white: #ffffff;
+        --shadow-light: rgba(0, 0, 0, 0.08);
+        --shadow-medium: rgba(0, 0, 0, 0.15);
+        --shadow-strong: rgba(0, 0, 0, 0.25);
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background-color: var(--light-green-bg);
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* --- CSS untuk Header (Disalin dari components/header.html) --- */
+      .navbar {
+        position: fixed;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background: linear-gradient(
+          to right,
+          var(--dark-green),
+          var(--primary-green)
+        );
+        color: var(--text-light);
+        box-shadow: 0 4px 15px var(--shadow-medium);
+        z-index: 1000;
+        top: 0;
+        left: 0;
+      }
+
+      .navbar .logo {
+        font-size: 2.3em;
+        font-weight: 900;
+        text-decoration: none;
+        letter-spacing: 1px;
+        display: inline-block;
+      }
+
+      .logo-edu {
+        color: var(--text-light);
+        text-shadow: 2px 2px 4px var(--dark-green);
+        transform: skewX(-5deg);
+        display: inline-block;
+      }
+
+      .logo-religi {
+        color: var(--primary-green);
+        text-shadow: 2px 2px 4px var(--text-light);
+        transform: skewX(-5deg);
+        display: inline-block;
+      }
+
+      .navbar-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .navbar-links a {
+        color: var(--text-light);
+        margin: 0 18px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease, transform 0.3s ease;
+        position: relative;
+        white-space: nowrap;
+      }
+
+      .navbar-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        display: block;
+        margin-top: 5px;
+        right: 0;
+        background: var(--accent-gold);
+        transition: width 0.3s ease;
+      }
+
+      .navbar-links a:hover::after {
+        width: 100%;
+        left: 0;
+        background: var(--accent-gold);
+      }
+
+      .navbar-links a:hover {
+        color: var(--accent-gold);
+        transform: translateY(-2px);
+      }
+
+      /* Responsive Adjustments untuk Header */
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          padding: 15px 20px;
+          min-height: 80px;
+        }
+        .navbar .logo {
+          margin-bottom: 10px;
+          font-size: 1.8em;
+        }
+        .logo-edu,
+        .logo-religi {
+          transform: skewX(-3deg);
+        }
+        .navbar-links {
+          margin-top: 10px;
+          justify-content: center;
+          width: 100%;
+        }
+        .navbar-links a {
+          margin: 5px 10px;
+          flex-shrink: 1;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .navbar {
+          padding: 10px 15px;
+          min-height: 90px;
+        }
+        .navbar .logo {
+          font-size: 1.6em;
+          margin-bottom: 5px;
+        }
+        .logo-edu,
+        .logo-religi {
+          transform: skewX(-2deg);
+        }
+        .navbar-links a {
+          font-size: 0.8em;
+          margin: 3px 6px;
+          padding: 2px 0;
+        }
+      }
+      /* --- Akhir CSS untuk Header --- */
+
+      /* Footer Styles */
+      .footer {
+        background: linear-gradient(
+          to right,
+          var(--dark-green),
+          var(--primary-green)
+        );
+        color: var(--text-light);
+        text-align: center;
+        padding: 30px 20px;
+        margin-top: 50px;
+        box-shadow: 0 -4px 15px var(--shadow-medium);
+      }
+
+      .footer p {
+        margin: 0;
+        font-size: 0.9em;
+        opacity: 0.9;
+      }
+
+      .footer .social-links a {
+        color: var(--text-light);
+        margin: 0 10px;
+        font-size: 1.2em;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer .social-links a:hover {
+        color: var(--accent-gold);
+      }
+
+      /* Specific styles for material pages */
+      .material-page-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 100px 20px 40px; /* Adjust top padding for fixed header */
+        text-align: left; /* Align text left for readability */
+        min-height: calc(100vh - 250px); /* Ensure content pushes footer down */
+      }
+      .material-page-container h2 {
+        font-size: 2.8em;
+        color: var(--dark-green); /* Dark green for headings */
+        margin-bottom: 30px;
+        text-align: center;
+        position: relative;
+        padding-bottom: 15px;
+      }
+      .material-page-container h2::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background-color: var(--accent-gold);
+        border-radius: 2px;
+      }
+
+      .material-content {
+        background: var(--bg-white);
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 30px var(--shadow-medium);
+        margin-top: 40px;
+      }
+
+      .material-content p {
+        font-size: 1.1em;
+        line-height: 1.8;
+        margin-bottom: 20px;
+        color: var(--text-dark);
+      }
+
+      .material-content h3 {
+        font-size: 1.8em;
+        color: var(--primary-green); /* Primary green for subheadings */
+        margin-top: 30px;
+        margin-bottom: 15px;
+        border-bottom: 2px solid var(--light-green-bg);
+        padding-bottom: 10px;
+      }
+
+      .material-content ul {
+        list-style: disc;
+        padding-left: 25px;
+        margin-bottom: 20px;
+      }
+
+      .material-content ul li {
+        margin-bottom: 10px;
+        font-size: 1em;
+      }
+
+      .back-button {
+        display: inline-block;
+        margin-top: 40px;
+        padding: 12px 30px;
+        background-color: var(--dark-green); /* Dark green for button */
+        color: var(--text-light);
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+      }
+
+      .back-button:hover {
+        background-color: var(--primary-green); /* Primary green on hover */
+        transform: translateY(-2px);
+      }
+
+      /* Responsive Adjustments for material page content */
+      @media (max-width: 768px) {
+        .material-page-container {
+          padding: 140px 15px 40px; /* Adjust for stacked header on mobile */
+        }
+        .material-page-container h2 {
+          font-size: 2em;
+        }
+        .material-content {
+          padding: 25px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .material-page-container h2 {
+          font-size: 1.8em;
+        }
+        .material-content {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Placeholder for dynamic header -->
+    <div id="header-placeholder"></div>
+
+    <div class="material-page-container">
+      <h2>Pertemuan 1: Pengenalan Dasar Islam</h2>
+      <div class="material-content">
+        <h3>Pengertian Syahadatain</h3>
+        <p><b>Syahadatain (الشهادتان)</b> adalah dua kalimat persaksian:</p>
+
+        <p style="font-size: 20px; text-align: center">
+          أشهد أن لا إله إلا الله <br />
+          وأشهد أن محمدًا رسول الله
+        </p>
+
+        <p>
+          <i>Artinya:</i> “Aku bersaksi bahwa tidak ada sesembahan yang berhak
+          disembah selain Allah, dan aku bersaksi bahwa Muhammad adalah utusan
+          Allah.”
+        </p>
+
+        <p>
+          Secara syar’i, syahadat adalah ikrar lisan yang dibenarkan hati dan
+          diwujudkan dalam amal.
+        </p>
+
+        <hr />
+
+        <h3>Sejarah dan Konteks</h3>
+        <p>
+          Pada masa pra-Islam, masyarakat Arab menyembah berhala meskipun mereka
+          mengakui Allah sebagai pencipta. Nabi Muhammad ﷺ memulai dakwah dengan
+          menyerukan tauhid:
+        </p>
+
+        <p style="text-align: center">
+          <b>“Qūlū lā ilāha illallāh tufliḥū”</b>
+        </p>
+
+        <p>Selama 13 tahun di Makkah, fokus dakwah adalah:</p>
+        <ul>
+          <li>Penguatan tauhid</li>
+          <li>Penghancuran syirik</li>
+          <li>Penanaman iman</li>
+        </ul>
+
+        <hr />
+
+        <h3>Dalil Al-Qur'an</h3>
+
+        <p><b>QS. Muhammad: 19</b></p>
+        <p style="text-align: center">
+          فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ
+        </p>
+
+        <p><b>QS. Al-Ikhlas: 1–4</b></p>
+        <p style="text-align: center">
+          قُلْ هُوَ اللَّهُ أَحَدٌ<br />
+          اللَّهُ الصَّمَدُ<br />
+          لَمْ يَلِدْ وَلَمْ يُولَدْ<br />
+          وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ
+        </p>
+
+        <hr />
+
+        <h3>Struktur Tauhid</h3>
+        <p>Kalimat <b>La ilaha illallah</b> terdiri dari:</p>
+        <ul>
+          <li><b>Nafyu:</b> penolakan semua sesembahan</li>
+          <li><b>Itsbat:</b> penetapan hanya Allah</li>
+        </ul>
+
+        <p>Konsep ini dikenal sebagai <b>nafy wal itsbat</b>.</p>
+
+        <hr />
+
+        <h3>Rukun Tauhid</h3>
+        <ul>
+          <li>Rububiyah (Allah sebagai pencipta)</li>
+          <li>Uluhiyah (hanya Allah yang disembah)</li>
+          <li>Asma wa Sifat</li>
+        </ul>
+
+        <hr />
+
+        <h3>Perspektif 4 Mazhab</h3>
+        <ul>
+          <li><b>Hanafi:</b> iman di hati</li>
+          <li><b>Maliki:</b> iman + amal</li>
+          <li><b>Syafi’i:</b> iman bisa naik turun</li>
+          <li><b>Hanbali:</b> amal bagian iman</li>
+        </ul>
+
+        <hr />
+
+        <h3>Dimensi Tasawuf</h3>
+        <p>Syahadat juga memiliki dimensi spiritual:</p>
+        <ul>
+          <li>Tauhid Awam</li>
+          <li>Tauhid Khawas</li>
+          <li>Tauhid Khawasul Khawas</li>
+        </ul>
+
+        <p>Tujuannya adalah membersihkan hati dari:</p>
+        <ul>
+          <li>Syirik</li>
+          <li>Riya</li>
+          <li>Ujub</li>
+        </ul>
+
+        <hr />
+
+        <h3>Syarat Syahadat</h3>
+        <ul>
+          <li>Ilmu</li>
+          <li>Yakin</li>
+          <li>Ikhlas</li>
+          <li>Jujur</li>
+          <li>Cinta</li>
+          <li>Tunduk</li>
+          <li>Menerima</li>
+        </ul>
+
+        <hr />
+
+        <h3>Pembatal Syahadat</h3>
+        <ul>
+          <li>Syirik besar</li>
+          <li>Mengingkari kewajiban</li>
+          <li>Menghina Rasul</li>
+          <li>Meyakini nabi setelah Nabi Muhammad ﷺ</li>
+        </ul>
+
+        <hr />
+
+        <h3>Dimensi Sosial</h3>
+        <p>Syahadat membentuk:</p>
+        <ul>
+          <li>Sistem hukum Islam</li>
+          <li>Identitas umat</li>
+          <li>Struktur masyarakat Madinah</li>
+        </ul>
+
+        <hr />
+
+        <h3>Dimensi Filosofis</h3>
+        <ul>
+          <li>Syahadat pertama → ontologi (keesaan Tuhan)</li>
+          <li>Syahadat kedua → epistemologi (wahyu)</li>
+        </ul>
+
+        <hr />
+
+        <h3>Kesimpulan</h3>
+        <p>
+          Syahadat bukan sekadar kalimat, tetapi merupakan fondasi aqidah,
+          kontrak spiritual, sistem sosial, dan pedoman hidup seorang Muslim.
+        </p>
+      </div>
+      <a href="../index.html#materi" class="back-button"
+        >Kembali ke Daftar Materi</a
+      >
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+      function loadHTML(id, file) {
+        fetch(file)
+          .then((res) => res.text())
+          .then((data) => {
+            document.getElementById(id).innerHTML = data;
+          })
+          .catch((error) => console.error(`Error loading ${file}:`, error));
+      }
+
+      // Load header and footer dynamically
+      loadHTML("header-placeholder", "../components/header.html");
+      loadHTML("footer-placeholder", "../components/footer.html");
+    </script>
+  </body>
+</html>

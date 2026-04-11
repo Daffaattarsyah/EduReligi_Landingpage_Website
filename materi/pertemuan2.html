@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pertemuan 2 - EduReligi</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Global box-sizing for consistent layout */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      /* Global Variables for consistency */
+      :root {
+        --primary-green: #4caf50; /* Medium Green */
+        --dark-green: #2e7d32; /* Deeper Green */
+        --light-green-bg: #e8f5e9; /* Very light green for general backgrounds */
+        --accent-gold: #ffd700; /* Gold for luxury accents */
+        --text-dark: #333333;
+        --text-light: #ffffff;
+        --bg-white: #ffffff;
+        --shadow-light: rgba(0, 0, 0, 0.08);
+        --shadow-medium: rgba(0, 0, 0, 0.15);
+        --shadow-strong: rgba(0, 0, 0, 0.25);
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background-color: var(--light-green-bg);
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* --- CSS untuk Header (Disalin dari components/header.html) --- */
+      .navbar {
+        position: fixed;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background: linear-gradient(
+          to right,
+          var(--dark-green),
+          var(--primary-green)
+        );
+        color: var(--text-light);
+        box-shadow: 0 4px 15px var(--shadow-medium);
+        z-index: 1000;
+        top: 0;
+        left: 0;
+      }
+
+      .navbar .logo {
+        font-size: 2.3em;
+        font-weight: 900;
+        text-decoration: none;
+        letter-spacing: 1px;
+        display: inline-block;
+      }
+
+      .logo-edu {
+        color: var(--text-light);
+        text-shadow: 2px 2px 4px var(--dark-green);
+        transform: skewX(-5deg);
+        display: inline-block;
+      }
+
+      .logo-religi {
+        color: var(--primary-green);
+        text-shadow: 2px 2px 4px var(--text-light);
+        transform: skewX(-5deg);
+        display: inline-block;
+      }
+
+      .navbar-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .navbar-links a {
+        color: var(--text-light);
+        margin: 0 18px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease, transform 0.3s ease;
+        position: relative;
+        white-space: nowrap;
+      }
+
+      .navbar-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        display: block;
+        margin-top: 5px;
+        right: 0;
+        background: var(--accent-gold);
+        transition: width 0.3s ease;
+      }
+
+      .navbar-links a:hover::after {
+        width: 100%;
+        left: 0;
+        background: var(--accent-gold);
+      }
+
+      .navbar-links a:hover {
+        color: var(--accent-gold);
+        transform: translateY(-2px);
+      }
+
+      /* Responsive Adjustments untuk Header */
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          padding: 15px 20px;
+          min-height: 80px;
+        }
+        .navbar .logo {
+          margin-bottom: 10px;
+          font-size: 1.8em;
+        }
+        .logo-edu,
+        .logo-religi {
+          transform: skewX(-3deg);
+        }
+        .navbar-links {
+          margin-top: 10px;
+          justify-content: center;
+          width: 100%;
+        }
+        .navbar-links a {
+          margin: 5px 10px;
+          flex-shrink: 1;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .navbar {
+          padding: 10px 15px;
+          min-height: 90px;
+        }
+        .navbar .logo {
+          font-size: 1.6em;
+          margin-bottom: 5px;
+        }
+        .logo-edu,
+        .logo-religi {
+          transform: skewX(-2deg);
+        }
+        .navbar-links a {
+          font-size: 0.8em;
+          margin: 3px 6px;
+          padding: 2px 0;
+        }
+      }
+      /* --- Akhir CSS untuk Header --- */
+
+      /* Footer Styles */
+      .footer {
+        background: linear-gradient(
+          to right,
+          var(--dark-green),
+          var(--primary-green)
+        );
+        color: var(--text-light);
+        text-align: center;
+        padding: 30px 20px;
+        margin-top: 50px;
+        box-shadow: 0 -4px 15px var(--shadow-medium);
+      }
+
+      .footer p {
+        margin: 0;
+        font-size: 0.9em;
+        opacity: 0.9;
+      }
+
+      .footer .social-links a {
+        color: var(--text-light);
+        margin: 0 10px;
+        font-size: 1.2em;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer .social-links a:hover {
+        color: var(--accent-gold);
+      }
+
+      /* Specific styles for material pages */
+      .material-page-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 100px 20px 40px; /* Adjust top padding for fixed header */
+        text-align: left; /* Align text left for readability */
+        min-height: calc(100vh - 250px); /* Ensure content pushes footer down */
+      }
+      .material-page-container h2 {
+        font-size: 2.8em;
+        color: var(--dark-green); /* Dark green for headings */
+        margin-bottom: 30px;
+        text-align: center;
+        position: relative;
+        padding-bottom: 15px;
+      }
+      .material-page-container h2::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background-color: var(--accent-gold);
+        border-radius: 2px;
+      }
+
+      .material-content {
+        background: var(--bg-white);
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 30px var(--shadow-medium);
+        margin-top: 40px;
+      }
+
+      .material-content p {
+        font-size: 1.1em;
+        line-height: 1.8;
+        margin-bottom: 20px;
+        color: var(--text-dark);
+      }
+
+      .material-content h3 {
+        font-size: 1.8em;
+        color: var(--primary-green); /* Primary green for subheadings */
+        margin-top: 30px;
+        margin-bottom: 15px;
+        border-bottom: 2px solid var(--light-green-bg);
+        padding-bottom: 10px;
+      }
+
+      .material-content ul {
+        list-style: disc;
+        padding-left: 25px;
+        margin-bottom: 20px;
+      }
+
+      .material-content ul li {
+        margin-bottom: 10px;
+        font-size: 1em;
+      }
+
+      .back-button {
+        display: inline-block;
+        margin-top: 40px;
+        padding: 12px 30px;
+        background-color: var(--dark-green); /* Dark green for button */
+        color: var(--text-light);
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+      }
+
+      .back-button:hover {
+        background-color: var(--primary-green); /* Primary green on hover */
+        transform: translateY(-2px);
+      }
+
+      /* Responsive Adjustments for material page content */
+      @media (max-width: 768px) {
+        .material-page-container {
+          padding: 140px 15px 40px; /* Adjust for stacked header on mobile */
+        }
+        .material-page-container h2 {
+          font-size: 2em;
+        }
+        .material-content {
+          padding: 25px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .material-page-container h2 {
+          font-size: 1.8em;
+        }
+        .material-content {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Placeholder for dynamic header -->
+    <div id="header-placeholder"></div>
+
+    <div class="material-page-container">
+      <h2>Pertemuan 2: Kisah Ibu dalam Al-Qur’an</h2>
+      <div class="material-content">
+        <h3>Pengertian Kisah Ibu dalam Al-Qur’an</h3>
+        <p>
+          Kisah ibu dalam Al-Qur’an adalah gambaran nyata tentang keteguhan
+          iman, kesabaran, dan pengorbanan seorang perempuan dalam menghadapi
+          ujian hidup.
+        </p>
+
+        <p>
+          Para ibu ini bukan hanya melahirkan anak, tetapi juga menjadi bagian
+          penting dalam membentuk generasi yang beriman dan kuat.
+        </p>
+
+        <p style="font-size: 20px; text-align: center">الصبر مفتاح الفرج</p>
+
+        <p><i>Artinya:</i> “Kesabaran adalah kunci dari pertolongan.”</p>
+
+        <p>
+          Secara makna, kisah-kisah ini mengajarkan bahwa setiap ujian hidup
+          harus dihadapi dengan iman, usaha, dan tawakal kepada Allah.
+        </p>
+
+        <hr />
+
+        <h3>Sejarah dan Konteks</h3>
+        <p>
+          Dalam Al-Qur’an, terdapat beberapa kisah ibu yang hidup dalam kondisi
+          sulit, seperti kekeringan, ancaman pembunuhan, hingga tekanan sosial.
+        </p>
+
+        <p>
+          Mereka adalah Hajar, ibu Nabi Musa, Hanah, dan Maryam. Meskipun hidup
+          di zaman yang berbeda, mereka memiliki kesamaan yaitu keteguhan iman
+          kepada Allah.
+        </p>
+
+        <p style="text-align: center">
+          <b>“Ujian adalah bagian dari kehidupan orang beriman”</b>
+        </p>
+
+        <p>Fokus utama dari kisah mereka adalah:</p>
+        <ul>
+          <li>Kesabaran dalam menghadapi ujian</li>
+          <li>Keikhlasan menerima takdir</li>
+          <li>Keimanan yang kuat kepada Allah</li>
+        </ul>
+
+        <hr />
+
+        <h3>Dalil Al-Qur'an</h3>
+
+        <p><b>QS. Ibrahim: 37</b></p>
+        <p style="text-align: center">
+          رَبَّنَا إِنِّي أَسْكَنْتُ مِن ذُرِّيَّتِي بِوَادٍ غَيْرِ ذِي زَرْعٍ
+        </p>
+
+        <p><b>QS. Al-Qasas: 7</b></p>
+        <p style="text-align: center">
+          وَأَوْحَيْنَا إِلَىٰ أُمِّ مُوسَىٰ أَنْ أَرْضِعِيهِ
+        </p>
+
+        <hr />
+
+        <h3>Struktur Keteladanan</h3>
+        <p>Kisah ini memiliki pola utama:</p>
+        <ul>
+          <li><b>Ujian:</b> kondisi sulit yang dihadapi</li>
+          <li><b>Ikhtiar:</b> usaha maksimal yang dilakukan</li>
+          <li><b>Tawakal:</b> berserah diri kepada Allah</li>
+        </ul>
+
+        <p>Konsep ini menjadi dasar dalam menghadapi kehidupan.</p>
+
+        <hr />
+
+        <h3>Rukun Keteladanan Ibu</h3>
+        <ul>
+          <li>Kesabaran (Sabar)</li>
+          <li>Keikhlasan (Ikhlas)</li>
+          <li>Keimanan (Iman)</li>
+        </ul>
+
+        <hr />
+
+        <h3>Tokoh Kisah</h3>
+        <ul>
+          <li><b>Hajar:</b> berjuang mencari air di padang tandus</li>
+          <li><b>Ibu Nabi Musa:</b> menghanyutkan anak demi keselamatan</li>
+          <li><b>Hanah:</b> bernazar dengan penuh keikhlasan</li>
+          <li><b>Maryam:</b> menghadapi ujian sosial dengan sabar</li>
+        </ul>
+
+        <hr />
+
+        <h3>Dimensi Spiritual</h3>
+        <p>Kisah ini memiliki makna spiritual yang dalam:</p>
+        <ul>
+          <li>Keyakinan penuh kepada Allah</li>
+          <li>Kesabaran dalam cobaan</li>
+          <li>Keikhlasan dalam setiap keputusan</li>
+        </ul>
+
+        <p>Tujuannya adalah membersihkan hati dari:</p>
+        <ul>
+          <li>Putus asa</li>
+          <li>Keraguan</li>
+          <li>Kelemahan iman</li>
+        </ul>
+
+        <hr />
+
+        <h3>Syarat Keteladanan</h3>
+        <ul>
+          <li>Sabar</li>
+          <li>Ikhlas</li>
+          <li>Yakin</li>
+          <li>Tawakal</li>
+          <li>Berani mengambil keputusan</li>
+          <li>Setia pada keimanan</li>
+        </ul>
+
+        <hr />
+
+        <h3>Hal yang Harus Dihindari</h3>
+        <ul>
+          <li>Putus asa dalam ujian</li>
+          <li>Ragu terhadap takdir Allah</li>
+          <li>Tidak berusaha (pasrah tanpa ikhtiar)</li>
+        </ul>
+
+        <hr />
+
+        <h3>Dimensi Sosial</h3>
+        <p>Kisah ini membentuk:</p>
+        <ul>
+          <li>Karakter anak yang kuat</li>
+          <li>Peran ibu dalam keluarga</li>
+          <li>Nilai moral dalam masyarakat</li>
+        </ul>
+
+        <hr />
+
+        <h3>Dimensi Filosofis</h3>
+        <ul>
+          <li>Ujian → proses pembentukan iman</li>
+          <li>Kesabaran → kunci keberhasilan</li>
+          <li>Keikhlasan → jalan menuju ketenangan</li>
+        </ul>
+
+        <hr />
+
+        <h3>Kesimpulan</h3>
+        <p>
+          Kisah ibu dalam Al-Qur’an menunjukkan bahwa peran ibu sangat besar
+          dalam kehidupan. Mereka adalah teladan dalam kesabaran, keikhlasan,
+          dan keimanan.
+        </p>
+
+        <p>
+          Dari kisah ini, kita belajar bahwa di balik generasi yang kuat,
+          terdapat sosok ibu yang luar biasa dalam mendidik dan membimbing
+          anaknya.
+        </p>
+      </div>
+      <a href="../index.html#materi" class="back-button"
+        >Kembali ke Daftar Materi</a
+      >
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+      function loadHTML(id, file) {
+        fetch(file)
+          .then((res) => res.text())
+          .then((data) => {
+            document.getElementById(id).innerHTML = data;
+          })
+          .catch((error) => console.error(`Error loading ${file}:`, error));
+      }
+
+      // Load header and footer dynamically
+      loadHTML("header-placeholder", "../components/header.html");
+      loadHTML("footer-placeholder", "../components/footer.html");
+    </script>
+  </body>
+</html>

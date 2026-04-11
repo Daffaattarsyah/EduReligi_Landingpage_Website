@@ -1,0 +1,230 @@
+<!-- biodata.html -->
+<style>
+  /* CSS khusus untuk bagian Biodata */
+  #biodata {
+    padding: 100px 20px 60px; /* Top padding for fixed header, adjust as needed */
+    text-align: center;
+    background-color: var(--bg-white); /* Latar belakang putih */
+  }
+
+  #biodata h2 {
+    font-size: 3em;
+    color: var(--dark-green);
+    margin-bottom: 50px;
+    position: relative;
+    padding-bottom: 15px;
+  }
+
+  #biodata h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 5px;
+    background-color: var(--accent-gold);
+    border-radius: 2px;
+  }
+
+  .biodata-container {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    align-items: center;
+    justify-content: center;
+    gap: 50px; /* Adjusted gap for better spacing */
+    max-width: 900px; /* Max width for the content */
+    margin: 0 auto;
+    background: var(--light-green-bg); /* Latar belakang card */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--shadow-medium); /* Lebih menonjol */
+    padding: 40px;
+  }
+
+  /* FOTO */
+  .biodata-img {
+    flex-shrink: 0; /* Prevent image from shrinking */
+    text-align: center;
+  }
+
+  .biodata-img img {
+    width: 220px; /* Slightly smaller image */
+    height: 220px;
+    border-radius: 50%; /* Bentuk lingkaran */
+    object-fit: cover;
+    border: 6px solid var(--primary-green); /* Border hijau */
+    box-shadow: 0 8px 20px var(--shadow-light);
+  }
+
+  /* INFO */
+  .biodata-info {
+    flex-grow: 1; /* Allow info to take available space */
+    text-align: left; /* Align text to the left */
+    max-width: 450px; /* Batasi lebar info */
+  }
+
+  .biodata-info h3 {
+    font-size: 2.5em;
+    color: var(--dark-green);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .biodata-info p {
+    font-size: 1.1em;
+    margin: 8px 0;
+    color: var(--text-dark);
+  }
+
+  /* LINE */
+  .line {
+    width: 80px; /* Lebih panjang */
+    height: 4px;
+    background: var(--accent-gold); /* Warna emas */
+    margin: 15px 0 25px 0; /* Margin bawah lebih besar */
+  }
+
+  /* SOCIAL */
+  .social-links {
+    margin-top: 30px; /* Jarak atas lebih besar */
+  }
+
+  .social-links a {
+    display: inline-block;
+    margin-right: 20px; /* Jarak antar ikon */
+    font-size: 2em; /* Ukuran ikon lebih besar */
+    text-decoration: none;
+    color: var(--dark-green); /* Warna ikon hijau gelap */
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+
+  .social-links a:hover {
+    color: var(--primary-green); /* Warna hijau terang saat hover */
+    transform: translateY(-5px) scale(1.1); /* Efek hover */
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    #biodata {
+      padding: 120px 15px 40px; /* Padding responsif */
+    }
+    #biodata h2 {
+      font-size: 2.5em;
+      margin-bottom: 40px;
+    }
+    .biodata-container {
+      flex-direction: column; /* Stack vertically */
+      padding: 30px;
+      gap: 30px;
+    }
+    .biodata-img img {
+      width: 180px;
+      height: 180px;
+    }
+    .biodata-info {
+      text-align: center; /* Tengahkan teks info */
+    }
+    .biodata-info h3 {
+      font-size: 2em;
+    }
+    .biodata-info p {
+      font-size: 1em;
+    }
+    .line {
+      margin: 15px auto 25px auto; /* Tengahkan garis */
+    }
+    .social-links {
+      margin-top: 20px;
+    }
+    .social-links a {
+      font-size: 1.8em;
+      margin: 0 10px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #biodata h2 {
+      font-size: 2em;
+      margin-bottom: 30px;
+    }
+    #biodata h2::after {
+      width: 80px;
+    }
+    .biodata-container {
+      padding: 20px;
+    }
+    .biodata-img img {
+      width: 150px;
+      height: 150px;
+    }
+    .biodata-info h3 {
+      font-size: 1.8em;
+    }
+    .biodata-info p {
+      font-size: 0.9em;
+    }
+    .social-links a {
+      font-size: 1.6em;
+    }
+  }
+</style>
+
+<section id="biodata">
+  <h2>Biodata Pengembang</h2>
+
+  <div class="biodata-container">
+    <!-- FOTO -->
+    <div class="biodata-img">
+      <img src="assets/images/daffa.png" alt="DEFRI LUGAS HIDAYAT" />
+    </div>
+
+    <!-- INFO -->
+    <div class="biodata-info">
+      <h3>DAFFA ATTARSYAH</h3>
+      <div class="line"></div>
+
+      <p><strong>NIM:</strong> 312310278</p>
+      <p><strong>Prodi:</strong> Teknik Informatika</p>
+      <p><strong>Universitas:</strong> Universitas Pelita Bangsa</p>
+
+      <p style="margin-top: 20px">
+        <strong>Email:</strong> dffgming2112@gmail.com
+      </p>
+      <p>
+        <strong>Tujuan:</strong> Menciptakan platform pembelajaran agama yang
+        inovatif dan mudah diakses.
+      </p>
+
+<!-- biodata.html (hanya bagian social-links yang diperbarui) -->
+<!-- ... kode sebelumnya ... -->
+
+<p style="margin-top: 20px">
+  <strong>Email:</strong> dffgming2112@gmail.com
+</p>
+<p>
+  <strong>Tujuan:</strong> Menciptakan platform pembelajaran agama yang
+  inovatif dan mudah diakses.
+</p>
+
+<div class="social-links">
+  <a href="https://github.com/defrilugas" target="_blank" title="GitHub"
+    ><i class="fab fa-github"></i
+  ></a>
+  <a
+    href="https://instagram.com/dffaattarsyh._"
+    target="_blank"
+    title="Instagram"
+    ><i class="fab fa-instagram"></i
+  ></a>
+  <a href="mailto:dffgming2112@gmail.com" title="Email"
+    ><i class="fas fa-envelope"></i
+  ></a>
+</div>
+</div>
+</div>
+</section>
+
+      </div>
+    </div>
+  </div>
+</section>

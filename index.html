@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduReligi - Belajar Islam Modern</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Link Font Awesome untuk ikon media sosial di biodata -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      /* Global box-sizing for consistent layout */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      /* Global Variables for consistency */
+      :root {
+        --primary-green: #4caf50; /* Medium Green */
+        --dark-green: #2e7d32; /* Deeper Green */
+        --light-green-bg: #e8f5e9; /* Very light green for general backgrounds */
+        --accent-gold: #ffd700; /* Gold for luxury accents */
+        --text-dark: #333333;
+        --text-light: #ffffff;
+        --bg-white: #ffffff;
+        --shadow-light: rgba(0, 0, 0, 0.08);
+        --shadow-medium: rgba(0, 0, 0, 0.15);
+        --shadow-strong: rgba(0, 0, 0, 0.25);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        background-color: var(
+          --light-green-bg
+        ); /* Default background for entire page */
+        color: var(--text-dark);
+        line-height: 1.6;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* --- CSS untuk Header (Ini adalah bagian dari kerangka index.html) --- */
+      .navbar {
+        position: fixed;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background: linear-gradient(
+          to right,
+          var(--dark-green),
+          var(--primary-green)
+        );
+        color: var(--text-light);
+        box-shadow: 0 4px 15px var(--shadow-medium);
+        z-index: 1000;
+        top: 0;
+        left: 0;
+      }
+
+      .navbar .logo {
+        font-size: 2.3em;
+        font-weight: 900;
+        text-decoration: none;
+        letter-spacing: 1px;
+        display: inline-block;
+      }
+
+      .logo-edu {
+        color: var(--text-light);
+        text-shadow: 2px 2px 4px var(--dark-green);
+        display: inline-block;
+      }
+
+      .logo-religi {
+        color: var(--primary-green);
+        text-shadow: 2px 2px 4px var(--text-light);
+        display: inline-block;
+      }
+
+      .navbar-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .navbar-links a {
+        color: var(--text-light);
+        margin: 0 18px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease, transform 0.3s ease;
+        position: relative;
+        white-space: nowrap;
+      }
+
+      .navbar-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        display: block;
+        margin-top: 5px;
+        right: 0;
+        background: var(--accent-gold);
+        transition: width 0.3s ease;
+      }
+
+      .navbar-links a:hover::after {
+        width: 100%;
+        left: 0;
+        background: var(--accent-gold);
+      }
+
+      .navbar-links a:hover {
+        color: var(--accent-gold);
+        transform: translateY(-2px);
+      }
+
+      /* Responsive Adjustments untuk Header */
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          padding: 15px 20px;
+          min-height: 80px;
+        }
+        .navbar .logo {
+          margin-bottom: 10px;
+          font-size: 1.8em;
+        }
+        .logo-edu,
+        .logo-religi {
+          transform: skewX(-3deg);
+        }
+        .navbar-links {
+          margin-top: 10px;
+          justify-content: center;
+          width: 100%;
+        }
+        .navbar-links a {
+          margin: 5px 10px;
+          flex-shrink: 1;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .navbar {
+          padding: 10px 15px;
+          min-height: 90px;
+        }
+        .navbar .logo {
+          font-size: 1.6em;
+          margin-bottom: 5px;
+        }
+        .logo-edu,
+        .logo-religi {
+          transform: skewX(-2deg);
+        }
+        .navbar-links a {
+          font-size: 0.8em;
+          margin: 3px 6px;
+          padding: 2px 0;
+        }
+      }
+      /* --- Akhir CSS untuk Header --- */
+
+      /* --- CSS untuk Footer (Ini adalah bagian dari kerangka index.html) --- */
+      .footer {
+        background: linear-gradient(
+          to right,
+          var(--dark-green),
+          var(--primary-green)
+        );
+        color: var(--text-light);
+        text-align: center;
+        padding: 30px 20px;
+        margin-top: 50px;
+        box-shadow: 0 -4px 15px var(--shadow-medium);
+      }
+
+      .footer p {
+        margin: 0;
+        font-size: 0.9em;
+        opacity: 0.9;
+      }
+
+      .footer .social-links a {
+        color: var(--text-light);
+        margin: 0 10px;
+        font-size: 1.2em;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer .social-links a:hover {
+        color: var(--accent-gold);
+      }
+      /* --- Akhir CSS untuk Footer --- */
+
+      /* --- CSS untuk Hero Section (#home) - Ini juga bagian dari index.html --- */
+      .hero-section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        min-height: 100vh;
+        width: 100%;
+        color: var(--text-light);
+        position: relative;
+        overflow: hidden;
+        max-width: none;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background-image: linear-gradient(
+            rgba(46, 125, 50, 0.7),
+            rgba(76, 175, 80, 0.7)
+          ),
+          url("assets/images/masjid.png"); /* Pastikan path ini benar */
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        padding: 80px 5%;
+        padding-top: calc(80px + 70px); /* Tambahkan tinggi header */
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: left;
+        max-width: 550px;
+        margin-left: 0;
+        margin-right: auto;
+      }
+
+      .hero-section h1 {
+        font-size: 4.5em;
+        margin-bottom: 25px;
+        color: var(--text-light);
+        text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+        font-weight: 700;
+      }
+
+      .hero-section p {
+        font-size: 1.6em;
+        margin-bottom: 50px;
+        color: var(--text-light);
+        opacity: 0.95;
+      }
+
+      .hero-button {
+        display: inline-block;
+        background-color: var(--accent-gold);
+        color: var(--dark-green);
+        padding: 18px 45px;
+        border-radius: 50px;
+        font-size: 1.2em;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.3s ease, transform 0.3s ease,
+          box-shadow 0.3s ease;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        border: 2px solid var(--accent-gold);
+      }
+
+      .hero-button:hover {
+        background-color: #ffeb3b;
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      }
+
+      @media (max-width: 768px) {
+        .hero-section {
+          padding-top: calc(60px + 80px);
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+        .hero-section h1 {
+          font-size: 3em;
+        }
+        .hero-section p {
+          font-size: 1.2em;
+        }
+        .hero-button {
+          padding: 15px 30px;
+          font-size: 1.1em;
+        }
+        .hero-content {
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-section {
+          padding-top: calc(40px + 90px);
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+        .hero-section h1 {
+          font-size: 2.5em;
+        }
+        .hero-section p {
+          font-size: 1em;
+        }
+      }
+      /* --- Akhir CSS untuk Hero Section --- */
+    </style>
+  </head>
+  <body>
+    <!-- Placeholder untuk Header yang dimuat dinamis -->
+    <div id="header-placeholder"></div>
+
+    <main>
+      <!-- Bagian Home / Hero (langsung di index.html) -->
+      <section id="home">
+        <div class="hero-section">
+          <div class="hero-content">
+            <h1>Selamat Datang di EduReligi</h1>
+            <p>
+              Sumber pembelajaran agama Islam modern dan inspiratif untuk semua,
+              menghadirkan ilmu dalam genggaman Anda.
+            </p>
+            <a href="#materi" class="hero-button">Mulai Belajar Sekarang</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Placeholder untuk Bagian Materi (akan dimuat dari materi.html) -->
+      <div id="materi-section-container"></div>
+
+      <!-- Placeholder untuk Bagian Tentang Kami (akan dimuat dari tentang.html) -->
+      <div id="tentang-section-container"></div>
+
+      <!-- Placeholder untuk Bagian Biodata Pengembang (akan dimuat dari biodata.html) -->
+      <div id="biodata-section-container"></div>
+    </main>
+
+    <!-- Placeholder untuk Footer yang dimuat dinamis -->
+    <div id="footer-placeholder"></div>
+
+    <script>
+      // Fungsi untuk memuat fragmen HTML tanpa style (untuk header/footer)
+      function loadHTMLFragment(targetId, filePath) {
+        fetch(filePath)
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.text();
+          })
+          .then((htmlString) => {
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+              targetElement.innerHTML = htmlString;
+            } else {
+              console.error(`Target element with ID "${targetId}" not found.`);
+            }
+          })
+          .catch((error) =>
+            console.error(
+              `Error loading HTML fragment ${filePath} into ${targetId}:`,
+              error
+            )
+          );
+      }
+
+      // Fungsi BARU dan LEBIH ROBUST untuk memuat fragmen HTML yang berisi <style> dan konten HTML
+      function loadContentWithStyles(targetId, filePath) {
+        fetch(filePath)
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.text();
+          })
+          .then((htmlString) => {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlString, "text/html");
+
+            // 1. Ekstrak dan tambahkan semua <style> tag ke <head> dokumen utama
+            doc.querySelectorAll("style").forEach((styleTag) => {
+              const newStyle = document.createElement("style");
+              newStyle.textContent = styleTag.textContent;
+              document.head.appendChild(newStyle);
+            });
+
+            // 2. Ekstrak dan tambahkan konten HTML (tanpa <style> yang sudah diekstrak) ke elemen target
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+              // Hapus semua <style> tag dari dokumen yang diparse sebelum memasukkan HTML
+              doc.querySelectorAll("style").forEach((styleTag) => {
+                styleTag.remove();
+              });
+              // Masukkan sisa konten body (yang sekarang hanya HTML tanpa style)
+              targetElement.innerHTML = doc.body.innerHTML;
+            } else {
+              console.error(`Target element with ID "${targetId}" not found.`);
+            }
+          })
+          .catch((error) =>
+            console.error(
+              `Error loading content fragment ${filePath} into ${targetId}:`,
+              error
+            )
+          );
+      }
+
+      // Muat Header dan Footer secara dinamis (mereka tidak punya <style> sendiri)
+      loadHTMLFragment("header-placeholder", "components/header.html");
+      loadHTMLFragment("footer-placeholder", "components/footer.html");
+
+      // Muat bagian-bagian konten secara dinamis (mereka punya <style> sendiri)
+      // Urutan ini penting untuk penampilan di halaman: Materi -> Tentang Kami -> Biodata
+      loadContentWithStyles("materi-section-container", "materi.html");
+      loadContentWithStyles("tentang-section-container", "tentang.html"); // ID sudah benar: tentang-section-container
+      loadContentWithStyles("biodata-section-container", "biodata.html");
+    </script>
+  </body>
+</html>
